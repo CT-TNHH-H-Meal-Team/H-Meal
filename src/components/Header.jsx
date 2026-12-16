@@ -1,5 +1,6 @@
 import { useCart } from "../hooks/CartContext.jsx";
 import * as auth from "../lib/auth.js";
+import logoMain from "../assets/logo-main.webp";
 
 export default function Header({ authState, onOpenCart, onOpenAccount }) {
   const { count } = useCart();
@@ -13,7 +14,9 @@ export default function Header({ authState, onOpenCart, onOpenAccount }) {
   return (
     <header className="site-header">
       <div className="wrap bar">
-        <a className="logo" href="#top">H<span>-</span>Meal</a>
+        <a className="brand" href="#top" aria-label="H-Meal – Trang chủ">
+          <img src={logoMain} alt="H-Meal – Hộp cơm giữ nhiệt & hâm nóng" width="97" height="54" />
+        </a>
         <nav className="nav" aria-label="Điều hướng">
           <a href="#top">Trang chủ</a>
           <a href="#products">Sản phẩm</a>

@@ -1,6 +1,7 @@
 // Khung trang chủ: giới thiệu + khuyến mãi trong một khung, tự động chuyển slide.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SLIDES } from "../data/content.js";
+import logoBadge from "../assets/logo-badge.webp";
 
 const DELAY = 5000; // 5 giây mỗi slide
 
@@ -16,6 +17,8 @@ function Slide({ s, active, label }) {
       {s.kind === "hero" && (
         <>
           <div className="slide-text">
+            <img className="stamp" src={logoBadge} alt="Huy hiệu H-Meal: Hot & Fresh" />
+            <span className="eyebrow">{s.eyebrow}</span>
             <h1>{s.title}</h1>
             <p>{s.text}</p>
             <a className="btn" href="#products" tabIndex={tab}>{s.cta}</a>

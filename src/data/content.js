@@ -10,7 +10,7 @@ export const CONTACT = { phone: "0987654321", display: "0987 654 321" };
 // kind: "hero" (chữ + ảnh), "banner" (ảnh khuyến mãi nguyên khổ), "promo" (thẻ khuyến mãi)
 export const SLIDES = [
   { id: "hero", kind: "hero", image: lineup, alt: "Các dòng hộp cơm hâm nóng Hmeal",
-    title: "Eat Smart – Work Better", text: "Hộp cơm hâm nóng cho văn phòng, xe hơi và mọi chuyến đi.", cta: "Xem sản phẩm" },
+    eyebrow: "Hộp cơm giữ nhiệt & hâm nóng", title: "Eat Smart – Work Better", text: "Hộp cơm hâm nóng cho văn phòng, xe hơi và mọi chuyến đi.", cta: "Xem sản phẩm" },
   { id: "noel", kind: "banner", image: promoNoel,
     alt: "Đại tiệc săn sale Noel Hmeal: giảm đến 50%, giảm 140K cho đơn từ 499K, giảm 200K ngày 24, 25/12, freeship toàn quốc" },
   { id: "v140", kind: "promo", tone: "tone-a", badge: "Giảm 140K", title: "Cho đơn từ 499K",

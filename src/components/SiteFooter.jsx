@@ -1,9 +1,17 @@
 // Chân trang: chính sách + liên hệ và hỗ trợ khách hàng
 import { CONTACT, POLICIES } from "../data/content.js";
+import logoBadge from "../assets/logo-badge.webp";
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
+      <div className="wrap footer-brand">
+        <img src={logoBadge} alt="Huy hiệu H-Meal: Hot & Fresh" />
+        <div>
+          <b>H-Meal</b>
+          <span>Hộp cơm giữ nhiệt & hâm nóng · Eat Smart – Work Better</span>
+        </div>
+      </div>
       <div className="wrap footer-grid">
         <section id="chinh-sach" aria-labelledby="policy-title">
           <h2 id="policy-title">Chính sách</h2>
