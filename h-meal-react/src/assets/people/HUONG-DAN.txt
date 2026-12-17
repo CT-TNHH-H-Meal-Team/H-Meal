@@ -1,0 +1,12 @@
+Thay hình người minh họa bằng ảnh thật: bỏ ảnh vào thư mục này với đúng tên dưới đây
+(đuôi .jpg, .jpeg, .png hoặc .webp; nên là ảnh vuông, chụp rõ mặt, tối thiểu 400x400 px).
+Chưa có ảnh nào thì trang tự dùng hình minh họa.
+
+Mục "H-Meal đồng hành mỗi ngày":
+  nhan-vien.jpg   (nhân viên văn phòng)
+  tai-xe.jpg      (tài xế, dân đi đường dài)
+  me-be.jpg       (mẹ đưa cơm cho con)
+  sinh-vien.jpg   (sinh viên)
+Mục "Khách hàng nói gì":
+  khach-1.jpg  khach-2.jpg  khach-3.jpg
+Chỉ dùng ảnh của người đã đồng ý cho bạn đăng.
