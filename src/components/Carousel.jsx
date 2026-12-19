@@ -1,6 +1,9 @@
 // Khung trang chủ: giới thiệu + khuyến mãi trong một khung, tự động chuyển slide.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SLIDES } from "../data/content.js";
+import { CONTACT, SLIDES } from "../data/content.js";
+import { PRODUCTS } from "../data/products.js";
+import { isXmas } from "../lib/season.js";
+import { Ornaments, Pine } from "./Christmas.jsx";
 import logoBadge from "../assets/logo-badge.webp";
 
 const DELAY = 5000; // 5 giây mỗi slide
@@ -21,7 +24,15 @@ function Slide({ s, active, label }) {
             <span className="eyebrow">{s.eyebrow}</span>
             <h1>{s.title}</h1>
             <p>{s.text}</p>
-            <a className="btn" href="#products" tabIndex={tab}>{s.cta}</a>
+            <div className="hero-cta">
+              <a className="btn" href="#products" tabIndex={tab}>{s.cta}</a>
+              <a className="btn ghost" href={`tel:${CONTACT.phone}`} tabIndex={tab}>Tư vấn {CONTACT.display}</a>
+            </div>
+            <ul className="hero-stats">
+              <li><b>{PRODUCTS.length}</b><span>mẫu hộp cơm</span></li>
+              <li><b>6–12 tháng</b><span>bảo hành</span></li>
+              <li><b>0đ</b><span>phí vận chuyển</span></li>
+            </ul>
           </div>
           <img src={s.image} alt={s.alt} />
         </>
@@ -32,6 +43,7 @@ function Slide({ s, active, label }) {
             <span className="promo-badge">{s.badge}</span>
             <h2>{s.title}</h2>
             <p>{s.text}</p>
+            <a className="btn light" href="#products" tabIndex={tab}>Mua ngay</a>
           </div>
           <img src={s.image} alt={s.alt} />
         </>
@@ -41,7 +53,9 @@ function Slide({ s, active, label }) {
 }
 
 export default function Carousel() {
-  const n = SLIDES.length;
+  // Slide Noel (đánh dấu xmas: true) chỉ hiện trong mùa lễ
+  const [slides] = useState(() => SLIDES.filter((s) => !s.xmas || isXmas()));
+  const n = slides.length;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef(null);
@@ -60,6 +74,7 @@ export default function Carousel() {
   }
 
   return (
+    <>
     <section
       className="carousel" id="top" aria-roledescription="carousel" aria-label="Giới thiệu và khuyến mãi"
       onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
@@ -70,16 +85,21 @@ export default function Carousel() {
       onTouchEnd={onTouchEnd}
     >
       <div className="slides" style={{ transform: `translateX(-${i * 100}%)` }}>
-        {SLIDES.map((s, k) => <Slide key={s.id} s={s} active={k === i} label={`${k + 1} / ${n}`} />)}
+        {slides.map((s, k) => <Slide key={s.id} s={s} active={k === i} label={`${k + 1} / ${n}`} />)}
       </div>
       <button className="car-btn prev" type="button" onClick={() => go(i - 1)} aria-label="Slide trước">‹</button>
       <button className="car-btn next" type="button" onClick={() => go(i + 1)} aria-label="Slide sau">›</button>
+      <Ornaments />
+      <Pine className="car-pine" />
+      <div className="car-count" aria-hidden="true">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</div>
+      <div className="car-progress" aria-hidden="true"><i key={`${i}-${paused}`} className={paused ? "paused" : ""} style={{ animationDuration: `${DELAY}ms` }} /></div>
       <div className="dots">
-        {SLIDES.map((s, k) => (
+        {slides.map((s, k) => (
           <button key={s.id} type="button" className={k === i ? "on" : ""} onClick={() => go(k)}
             aria-label={`Chuyển đến slide ${k + 1}`} aria-current={k === i} />
         ))}
       </div>
     </section>
+    </>
   );
 }

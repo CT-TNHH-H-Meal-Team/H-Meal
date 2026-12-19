@@ -86,6 +86,8 @@ const REVIEWS = [
   { who: { skin: "#E9B48C", hair: "#1C1C1C", shirt: "#2F7D6B", bg: "#E9F7F0", cap: true }, k: "khach-3", name: "Anh Tuấn, tài xế công nghệ", text: "Dùng trên xe cả ngày, bền và dễ vệ sinh. Shop tư vấn nhiệt tình." }
 ];
 
+// CHƯA DÙNG trên trang. Đây là nội dung mẫu, KHÔNG phải đánh giá thật: chỉ bật sau khi thay bằng lời của khách thật
+// (đánh giá thật của khách đã mua nằm ở trang từng sản phẩm).
 export function Testimonials() {
   return (
     <section className="section" aria-labelledby="reviews-title">

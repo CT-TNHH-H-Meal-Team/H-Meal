@@ -33,6 +33,12 @@ Phần đánh giá lưu trong Firestore nên **phải dán lại file `firestore
 - Trang web tự kiểm tra việc đã mua. Firestore Rules không kiểm tra được điều này, nên người rành kỹ thuật vẫn có thể gửi đánh giá bằng cách gọi trực tiếp. Muốn chặn hoàn toàn thì cần máy chủ riêng.
 - Muốn xóa một đánh giá không phù hợp: Firebase > Firestore Database > collection `reviews` > xóa tài liệu đó.
 
+## Giao diện Giáng Sinh tự bật/tắt
+Tuyết, quả châu, cây thông, dải thông báo đếm ngược, khối quà tặng, slide Noel và lời chúc ở chân trang chỉ hiện từ **1/12 đến 31/12** mỗi năm, sau đó trang tự về giao diện thường.
+- Đổi thời gian: sửa `XMAS_FROM` và `XMAS_TO` trong `src/lib/season.js`.
+- Xem thử ngoài mùa lễ: thêm `?xmas=1` (bật) hoặc `?xmas=0` (tắt) vào cuối địa chỉ trang, ví dụ `.../H-Meal/?xmas=1`.
+- Slide nào chỉ dành cho mùa lễ thì đánh dấu `xmas: true` trong `src/data/content.js`.
+
 ## Cấu hình
 Mở `src/config.js`. Mục nào để trống thì tính năng đó tự tắt, trang vẫn chạy.
 

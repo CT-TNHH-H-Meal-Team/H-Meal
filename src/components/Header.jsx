@@ -1,5 +1,6 @@
 import { useCart } from "../hooks/CartContext.jsx";
 import * as auth from "../lib/auth.js";
+import { isXmas } from "../lib/season.js";
 import logoMain from "../assets/logo-main.webp";
 
 export default function Header({ authState, onOpenCart, onOpenAccount }) {
@@ -19,7 +20,10 @@ export default function Header({ authState, onOpenCart, onOpenAccount }) {
         </a>
         <nav className="nav" aria-label="Điều hướng">
           <a href="#top">Trang chủ</a>
+          {isXmas() && <a href="#khuyen-mai">Khuyến mãi</a>}
           <a href="#products">Sản phẩm</a>
+          <a href="#cach-dat">Đặt hàng</a>
+          <a href="#faq">Hỏi đáp</a>
           <a href="#chinh-sach">Chính sách</a>
           <a href="#lien-he">Liên hệ</a>
         </nav>
@@ -29,8 +33,12 @@ export default function Header({ authState, onOpenCart, onOpenAccount }) {
               {user ? "Tài khoản" : "Đăng nhập"}
             </button>
           )}
-          <button className="cart-btn" type="button" onClick={onOpenCart} aria-label="Mở giỏ hàng">
-            Giỏ hàng <span className="badge">{count}</span>
+          <button className="cart-btn" type="button" onClick={onOpenCart} aria-label={`Mở giỏ hàng, ${count} sản phẩm`} title="Giỏ hàng">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6" />
+              <circle cx="10" cy="20.5" r="1.3" /><circle cx="18" cy="20.5" r="1.3" />
+            </svg>
+            <span className="badge">{count}</span>
           </button>
         </div>
       </div>

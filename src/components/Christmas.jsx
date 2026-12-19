@@ -1,5 +1,6 @@
 // Trang trí Giáng sinh: thanh đếm ngược + dây đèn, tuyết rơi, quả châu treo banner
 import { useMemo } from "react";
+import { isXmas } from "../lib/season.js";
 
 function daysToXmas() {
   const now = new Date();
@@ -10,6 +11,7 @@ function daysToXmas() {
 }
 
 export function XmasTopbar() {
+  if (!isXmas()) return null;
   const d = daysToXmas();
   const msg = d > 1 ? `Còn ${d} ngày nữa là Giáng Sinh` : d === 1 ? "Ngày mai là Giáng Sinh" : d === 0 ? "Merry Christmas! Chúc bạn một mùa Giáng Sinh ấm áp" : "Cảm ơn bạn đã đồng hành cùng H-Meal";
   return (
@@ -18,8 +20,8 @@ export function XmasTopbar() {
         <span aria-hidden="true">🎄</span>
         <b>{msg}</b>
         <span className="xmas-sep">·</span>
-        <span>Giảm đến 50%, giảm 140K đơn từ 499K, freeship toàn quốc</span>
-        <span aria-hidden="true">🎁</span>
+        <span className="xmas-promo">Giảm đến 50%, giảm 140K đơn từ 499K, freeship toàn quốc</span>
+        <span className="xmas-gift" aria-hidden="true">🎁</span>
       </div>
       <ul className="bulbs" aria-hidden="true">
         {Array.from({ length: 48 }, (_, i) => <li key={i} />)}
@@ -29,6 +31,7 @@ export function XmasTopbar() {
 }
 
 export function Snow() {
+  const on = isXmas();
   const flakes = useMemo(() => Array.from({ length: 36 }, (_, i) => ({
     left: Math.random() * 100,
     size: 4 + Math.random() * 8,
@@ -38,6 +41,7 @@ export function Snow() {
     op: 0.5 + Math.random() * 0.5,
     k: i
   })), []);
+  if (!on) return null;
   return (
     <div className="snow" aria-hidden="true">
       {flakes.map((f) => (
@@ -63,20 +67,24 @@ function Ball({ x, len, r, c1, c2 }) {
 }
 
 export function Ornaments() {
+  if (!isXmas()) return null;
+  // Treo sát mép trên để không đè lên chữ của slide (slide có chừa 64px phía trên khi đang mùa lễ)
   return (
     <div className="car-ornaments" aria-hidden="true">
       <svg viewBox="0 0 1000 150" preserveAspectRatio="xMidYMin slice">
-        <Ball x={70} len={30} r={20} c1="#C8102E" c2="#FF6B6B" />
-        <Ball x={130} len={70} r={14} c1="#1E7A4C" c2="#6FD39A" />
-        <Ball x={880} len={50} r={18} c1="#D9B44A" c2="#FFF0A8" />
-        <Ball x={940} len={20} r={22} c1="#C8102E" c2="#FF6B6B" />
-        <Ball x={560} len={14} r={12} c1="#1E7A4C" c2="#6FD39A" />
+        <Ball x={40} len={6} r={11} c1="#C8102E" c2="#FF6B6B" />
+        <Ball x={430} len={10} r={10} c1="#1E7A4C" c2="#6FD39A" />
+        <Ball x={560} len={22} r={14} c1="#D9B44A" c2="#FFF0A8" />
+        <Ball x={700} len={8} r={10} c1="#C8102E" c2="#FF6B6B" />
+        <Ball x={900} len={34} r={17} c1="#1E7A4C" c2="#6FD39A" />
+        <Ball x={960} len={12} r={12} c1="#C8102E" c2="#FF6B6B" />
       </svg>
     </div>
   );
 }
 
 export function Pine({ className = "" }) {
+  if (!isXmas()) return null;
   return (
     <svg className={`pine ${className}`} viewBox="0 0 120 150" aria-hidden="true">
       <rect x="54" y="120" width="12" height="24" fill="#6B4226" />
@@ -102,6 +110,7 @@ function Gift({ body, ribbon, className = "" }) {
 
 // Dải quà tặng Giáng sinh giữa trang chủ
 export function XmasBand() {
+  if (!isXmas()) return null;
   return (
     <section className="xmas-band" id="khuyen-mai" aria-label="Quà tặng Giáng sinh">
       <Gift className="g1" body="#C8102E" ribbon="#FFD84A" />
@@ -120,6 +129,7 @@ export function XmasBand() {
 
 // Đường kẻ trang trí giữa các mục
 export function XmasDivider() {
+  if (!isXmas()) return null;
   return (
     <div className="xmas-divider" aria-hidden="true">
       <span /><i>❄</i><i className="g">✦</i><i className="r">🎄</i><i className="g">✦</i><i>❄</i><span />
@@ -175,6 +185,7 @@ function Figure({ x, y, s = 1, coat, pants = "#22324F", skin = "#F2C7A5", hair =
 }
 
 export function XmasScene() {
+  if (!isXmas()) return null;
   return (
     <section className="xmas-scene" aria-label="Minh họa gia đình đón Giáng Sinh cùng H-Meal">
       <svg viewBox="0 0 1000 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cây thông và mọi người đội mũ ông già Noel cầm hộp cơm H-Meal">

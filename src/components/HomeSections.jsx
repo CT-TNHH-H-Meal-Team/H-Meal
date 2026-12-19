@@ -29,8 +29,8 @@ export function WhyUs() {
 
 const STEPS = [
   { t: "Chọn sản phẩm", d: "Xem các dòng hộp cơm và chọn mẫu hợp nhu cầu." },
-  { t: "Thêm vào giỏ", d: "Kiểm tra giỏ hàng, mã khuyến mãi tự động áp dụng." },
-  { t: "Thanh toán", d: "Chuyển khoản QR có sẵn số tiền và mã đơn." },
+  { t: "Thêm vào giỏ", d: "Kiểm tra giỏ hàng, khuyến mãi đủ điều kiện được tự động trừ vào tổng tiền." },
+  { t: "Thanh toán", d: "Điền thông tin giao hàng, chọn thanh toán khi nhận hàng hoặc chuyển khoản QR." },
   { t: "Nhận hàng", d: "Giao tận nơi, freeship toàn quốc." }
 ];
 
@@ -51,7 +51,7 @@ const FAQ = [
   { q: "Hộp cơm H-Meal được bảo hành bao lâu?", a: "Hộp giữ nhiệt chân không và hộp inox bảo hành 6–12 tháng, hộp cắm điện hâm nóng bảo hành 12 tháng cho bộ phận làm nóng, áp dụng với lỗi kỹ thuật từ nhà sản xuất." },
   { q: "Thời gian giao hàng là bao lâu?", a: "Dự kiến 1–3 ngày làm việc ở nội thành các thành phố lớn và 3–5 ngày làm việc với các tỉnh/thành khác, tùy đơn vị vận chuyển. Đơn hàng được freeship toàn quốc." },
   { q: "Tôi có thể đổi trả không?", a: "Có. Đổi trả trong 7–15 ngày khi sản phẩm chưa qua sử dụng, còn nguyên tem, bao bì, phụ kiện và gặp lỗi vận chuyển, giao sai mẫu hoặc lỗi kỹ thuật." },
-  { q: "Thanh toán bằng cách nào?", a: "Bạn chọn Chuyển khoản QR khi đặt hàng, mã QR đã có sẵn số tiền và mã đơn để quét nhanh bằng ứng dụng ngân hàng." },
+  { q: "Thanh toán bằng cách nào?", a: "Có hai cách: thanh toán khi nhận hàng, hoặc chuyển khoản QR. Nếu chọn chuyển khoản QR, mã QR đã có sẵn số tiền và mã đơn để quét bằng ứng dụng ngân hàng; bạn giữ nguyên nội dung chuyển khoản là mã đơn." },
   { q: "Mua số lượng lớn hoặc làm quà tặng doanh nghiệp được không?", a: "Được. Có chiết khấu theo bậc số lượng, hỗ trợ xuất hóa đơn VAT và in/khắc logo. Vui lòng gọi hotline để được tư vấn." }
 ];
 
